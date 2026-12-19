@@ -160,17 +160,19 @@ class LambdaTasks:
     ########################################################################################
     ########################################################################################
     def handle(self, event: Dict[str, Any], context: Optional[object]) -> Any:
-        return asyncio.run(self._handle_async(event, context))
+        return asyncio.run(self.handle_async(event, context))
 
 
 ########################################################################################
     ########################################################################################
     def handle(self, event: Dict[str, Any], context: Optional[object]) -> Any:
-        return asyncio.run(self._handle_async(event, context))
+        return asyncio.run(self.handle_async(event, context))
 
     ########################################################################################
     ########################################################################################
-    async def _handle_async(self, event: Dict[str, Any], context: Optional[object]) -> Any:
+    async def handle_async(self, event: Dict[str, Any], context: Optional[object]) -> Any:
+        """Runs one event through the handler on the running event loop: what `handle` runs with
+        asyncio.run, for a caller already inside a loop (a test, the local server)."""
         task_name = event.get("task_name", "UNKNOWN")
         start_time = time.perf_counter()
         task = None

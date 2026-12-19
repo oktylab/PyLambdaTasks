@@ -21,6 +21,9 @@ class Settings:
         self.connect_timeout = connect_timeout
         self.read_timeout = read_timeout
         self.total_max_attempts = total_max_attempts
+        # A Lambda client to send every invocation through instead of the one built from the settings above
+        # (a test's fake, a client the caller configured itself); None builds one.
+        self.lambda_client: Optional[Any] = None
         
 
     def get_boto_config(self) -> Dict[str, Any]:

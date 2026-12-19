@@ -11,6 +11,8 @@ from .exceptions import LambdaExecutionError
 # ==============================================================================
 # ==============================================================================
 def get_lambda_client(settings: Settings) -> 'boto3.client':
+    if settings.lambda_client is not None:
+        return settings.lambda_client
     boto_core_config = Config(**settings.get_boto_config())
     client_kwargs: Dict[str, Any] = {
         "service_name": 'lambda',

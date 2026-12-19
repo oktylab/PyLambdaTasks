@@ -70,7 +70,7 @@ async def invoke_lambda(function_name: str, request: Request):
     })
 
     try:        
-        handler_result = await pylambdatasks_app._handle_async(event=event_payload, context=context)
+        handler_result = await pylambdatasks_app.handle_async(event=event_payload, context=context)
     except Exception as e:
         logger.error(f"Emulator caught exception in {function_name}")
         handler_exception = e
